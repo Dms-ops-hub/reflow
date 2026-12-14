@@ -4,7 +4,7 @@ import { AppShell } from "../components/AppShell";
 import { publicNav, roleNav } from "../components/nav";
 import { LegalFooter } from "../components/LegalFooter";
 import { useSession } from "../lib/session";
-import { LEGAL_LINKS, LEGAL_UPDATED, LEGAL_VERSION, OPERATOR } from "../lib/legal";
+import { LEGAL_UPDATED, LEGAL_VERSION, OPERATOR } from "../lib/legal";
 import "./legal.css";
 
 /*
@@ -390,12 +390,7 @@ export default function Legal() {
           </header>
           {page.body()}
         </article>
-        <nav className="legal-index" aria-label="Other legal pages">
-          {LEGAL_LINKS.filter((l) => l.href !== pathname).map((l) => (
-            <a key={l.href} href={l.href}>{l.label}</a>
-          ))}
-        </nav>
-        <LegalFooter />
+        <LegalFooter current={pathname} />
       </main>
     </AppShell>
   );

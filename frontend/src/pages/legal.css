@@ -15,6 +15,4 @@
 .legal-doc th, .legal-doc td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 .legal-doc th { font-size: 13px; color: var(--ink-700); background: var(--surface-2, var(--bg)); }
 .legal-doc code { font-size: 13px; }
-.legal-index { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 4px; font-size: 14px; }
-.legal-index a { color: var(--brand); font-weight: 600; }
 @media (max-width: 760px) { .legal-doc { padding: 20px 18px; } }

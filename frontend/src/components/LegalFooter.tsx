@@ -1,13 +1,15 @@
 import { LEGAL_LINKS, OPERATOR } from "../lib/legal";
 
 /** Footer with the legal links and who runs ReFlow. */
-export function LegalFooter() {
+export function LegalFooter({ current }: { current?: string } = {}) {
   return (
     <footer className="legal-foot">
       <nav aria-label="Legal">
         <ul>
           {LEGAL_LINKS.map((l) => (
-            <li key={l.href}><a href={l.href}>{l.label}</a></li>
+            <li key={l.href}>
+              <a href={l.href} aria-current={l.href === current ? "page" : undefined}>{l.label}</a>
+            </li>
           ))}
         </ul>
       </nav>
