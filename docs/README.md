@@ -5,6 +5,7 @@ ReFlow connects sewage treatment plants that have treated water with buyers who 
 | Document | What is in it |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How the app works, with diagrams |
+| [FILES.md](FILES.md) | What each file does, with a map of the long `app.py` |
 | [BUGS.md](BUGS.md) | Things that behave wrongly, worst first |
 | [ISSUES.md](ISSUES.md) | Privacy, data and operations risks |
 | [CLEANUP.md](CLEANUP.md) | Dead code, duplicates and leftovers |
