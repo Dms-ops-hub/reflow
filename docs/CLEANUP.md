@@ -34,7 +34,19 @@ With the road graph and `users.xlsx` gone, the packages `osmnx`, `networkx` and 
 
 ## Addresses without a caller in this repository
 
-`/api/login`, `/api/signup`, `/api/logout` (marked "Flutter API"), `/api/tanker_route`, `/delete_account` and a few more. Only the tests use the first two. Compare the list of addresses with the calls in `frontend/src` and `templates`, and remove the rest if no other app needs them.
+Each address was searched for in `frontend/src`, `templates`, `static`, `mobile` and in the redirects of `app.py`. These 15 have no caller. Together they are about 1,400 lines:
+
+| Address | Line in `app.py` |
+|---|---|
+| `/api/login`, `/api/signup` (marked "Flutter API", used by the tests only) | 5021, 5239 |
+| `/delete_account` | 4086 |
+| `/pay_now`, `/cancel_cod` | 8911, 9005 |
+| `/api/track_order`, `/api/shared_order_tracking/<id>`, `/api/stp_order_tracking/<id>` | 9170, 8489, 12120 |
+| `/update_order_status`, `/update_capacity`, `/upload_quality` | 9681, 9483, 9507 |
+| `/tanker/respond_request`, `/api/tanker_route`, `/api/tanker_notifications` | 10951, 11106, 11600 |
+| `/api/stp_pricing/<id>` | 14416 |
+
+Remove them if no other app needs them. Every open address is also something that has to be protected and tested.
 
 ## Repeated code
 

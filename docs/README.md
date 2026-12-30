@@ -24,6 +24,7 @@ ReFlow connects sewage treatment plants that have treated water with buyers who 
 
 - Based on branch `main` at commit `313b9b2`. Line numbers refer to that commit.
 - All Python, React and Android code and the server pages were read. Style sheets, images and the test files were only looked through.
+- A second review compared every server address with the pages and checked the price calculation again.
 - Parts of the code were run on their own: the assistant, the time display and the comparison of the compiled files. Bugs found that way are marked *tested*. The full app was not started, because it needs its database and sign-in service.
 - On the live site only the health address was opened. The database was not touched.
 - No application code was changed.

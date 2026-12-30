@@ -1,8 +1,8 @@
 # Bugs
 
-Line numbers are for commit `313b9b2`. The bugs are sorted by how much they matter.
+Line numbers are for commit `313b9b2`. The table is sorted by how much they matter.
 
-10 high, 19 medium, 7 low.
+10 high, 19 medium, 8 low.
 
 Bugs marked *tested* were reproduced by running that part of the code on its own. The live site and its database were not changed.
 
@@ -19,9 +19,9 @@ Bugs marked *tested* were reproduced by running that part of the code on its own
 | [9](#bug-9) | High | Offers and quality alerts stand still while nobody uses the site |
 | [10](#bug-10) | High | One slow map service blocks all users |
 | [11](#bug-11) | Medium | The assistant can't answer the questions it suggests |
+| [37](#bug-37) | Medium | Transport costs the same for 1 km and for 100 km |
 | [12](#bug-12) | Medium | Reorder loses the delivery point and the price |
 | [13](#bug-13) | Medium | Nobody can cancel a placed order |
-| [14](#bug-14) | Medium | An order can go backwards or come back to life |
 | [15](#bug-15) | Medium | Large orders can never get a tanker |
 | [16](#bug-16) | Medium | The same vehicle can be given to two orders |
 | [17](#bug-17) | Medium | A transfer without a free tanker is not offered again |
@@ -44,6 +44,7 @@ Bugs marked *tested* were reproduced by running that part of the code on its own
 | [34](#bug-34) | Low | "Print / Save PDF" does nothing in the Android app |
 | [35](#bug-35) | Low | The first sensor card is not marked as selected |
 | [36](#bug-36) | Low | Three different travel times |
+| [14](#bug-14) | Low | An order can go backwards or come back to life (no page can do it today) |
 
 <a id="bug-1"></a>
 ## 1. The Android app opens an address that no longer exists
@@ -225,13 +226,15 @@ Buyers have no cancel button. `/cancel_cod` works only for drafts and old unpaid
 
 **Where:** `app.py:9680-9832`, `17072-17073`
 
+All cases below go through the address `/update_order_status`. A second check of all pages showed that none of them calls it any more, so today it only happens with a request that is written by hand. It matters again as soon as a page or another app uses this address.
+
 - "Expired" and "Delivery Failed" count as before the first step, so such an order can be set to "Accepted" again.
 - From "Rejected" every step is allowed.
 - "Pending" can jump to "Delivered". "Delivered" can become "Rejected", without giving back the water.
 - If a plant rejects an order after the tanker offer was sent, the offer stays open. When the tanker accepts it, the status becomes "Accepted" again.
 - Setting "Accepted" here does not start the search for a tanker. A background task finds it later.
 
-**Fix:** keep one table of allowed steps and use it in every place that changes a status.
+**Fix:** remove the address, or keep one table of allowed steps and use it in every place that changes a status.
 
 <a id="bug-15"></a>
 ## 15. Large orders can never get a tanker
@@ -380,7 +383,7 @@ The script also adds random noise to its predictions before it measures how good
 
 **Where:** `app.py:9482`, `12315-12322`
 
-- The available amount may be set higher than the plant's total capacity.
+- `/update_capacity` accepts an amount above the plant's total capacity. No page calls this address today. The form in the profile checks the amounts correctly.
 - For a newly approved plant it is total capacity minus current load. That is unused treatment capacity, not treated water that is ready to be sold.
 
 **Fix:** limit it to the total, and ask the plant for the treated water it can really give per day.
@@ -424,6 +427,7 @@ Plants can edit "Sustainability credit" and "Reliability bonus". No calculation 
 | "Invalid email or password" | `app.py:5020` | Also shown when the sign-in service is down |
 | "Check your email" after "Forgot password" | `app.py:3431-3446` | Also shown when sending failed |
 | "Microsoft Azure (Central India)" | `frontend/src/pages/Legal.tsx:77` | The app now runs in South India |
+| Quantity in "KLD" (kilolitres per **day**) | all order pages, `templates/invoice.html` | Each order is delivered once, so the unit is KL. A buyer who orders "20 KLD" may expect water every day |
 | Refunds in "5-7 working days" | `templates/invoice.html` | The refunds page says 7, and the case can't occur any more |
 
 <a id="bug-34"></a>
@@ -452,3 +456,14 @@ There is one quotation mark too many (`aria-pressed=""' + ...`). The chart shows
 The pages calculate with 28 km/h, the server with 25 km/h plus 10 minutes, and the map service returns its own time.
 
 **Fix:** calculate it in one place.
+
+<a id="bug-37"></a>
+## 37. Transport costs the same for 1 km and for 100 km
+
+**Where:** `app.py:8673`, `8817`
+
+The order summary adds Rs 10 per KL for transport. The distance is shown on the same page, but the price does not use it. A tanker with 5 KL that drives 95 km costs the buyer Rs 50 for transport, the same as for the next street.
+
+The operator can't enter a price either. So the total that the buyer agrees to has nothing to do with the real cost, and an operator has no reason to accept a long trip.
+
+**Fix:** let each operator set a base price and a price per km, and use them with the road distance.

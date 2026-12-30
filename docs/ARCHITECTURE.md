@@ -118,7 +118,7 @@ A plant asks another plant for water (`/request-water/create`). When that plant 
 
 ```
 water     = quantity x plant price (plus peak surcharge or minus off-peak discount)
-transport = quantity x Rs 10
+transport = quantity x Rs 10   (the distance is not used, see bug 37)
 total     = water + transport + 9 % CGST + 9 % SGST
 ```
 
